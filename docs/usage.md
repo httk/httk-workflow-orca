@@ -19,8 +19,12 @@ anchor until someone with an ORCA license runs the end-to-end test
 ## Install
 
 ```console
-python -m pip install httk-workflow-orca
+python -m pip install "httk-workflow-orca @ git+https://github.com/httk/httk-workflow-orca"
 ```
+
+*httk-workflow-orca* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 The distribution depends on *httk-core* and *httk-workflow*. Installing it
 registers the `orca` code through the `httk.registry.codes.orca` registration
@@ -133,6 +137,7 @@ with `httk plugin install` of the repository, or use it directly with
 `httk job new DIR`:
 
 ```console
+httk plugin install git+https://github.com/httk/httk-workflow-orca
 httk workspace set -w WORKSPACE orca.command=/opt/orca/orca
 httk job new --install orca.singlepoint --input molecule=water.xyz \
     --parameter 'keywords="HF def2-SVP"'
@@ -144,6 +149,12 @@ Its parameters are `keywords` (default `B3LYP def2-SVP`), `charge` (default 0)
 and `multiplicity` (default 1). The setting `orca.command` is required and has
 no default: without it the step fails with `orca.not_configured` rather than
 guess (and possibly start the screen reader).
+
+A step whose manager was lost, for example one drained at the end of an
+allocation, is restarted: the package declares `[workflow.retry_policy]` with
+`retry_on = ["owner_lost"]` and at most three attempts per activation.
+`run_orca` removes the interrupted run's wavefunction files first, so the
+restarted ORCA starts afresh.
 
 ## Collecting
 

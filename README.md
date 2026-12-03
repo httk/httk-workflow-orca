@@ -28,8 +28,12 @@ needs to be configured. ORCA itself is proprietary and not included.
 ## Install
 
 ```console
-python -m pip install httk-workflow-orca
+python -m pip install "httk-workflow-orca @ git+https://github.com/httk/httk-workflow-orca"
 ```
+
+*httk-workflow-orca* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 ## Use
 
@@ -56,9 +60,13 @@ energy=$(httk_orca_energy --unit ev)
 ```
 
 A complete example workflow package, `orca.singlepoint`, is in
-[`workflows/orca-singlepoint`](workflows/orca-singlepoint); `httk plugin
-install` of this repository installs it. The API is documented in
-[`docs/usage.md`](docs/usage.md) and at
+[`workflows/orca-singlepoint`](workflows/orca-singlepoint); install it with
+
+```console
+httk plugin install git+https://github.com/httk/httk-workflow-orca
+```
+
+The API is documented in [`docs/usage.md`](docs/usage.md) and at
 [docs.httk.org/httk-workflow-orca](https://docs.httk.org/httk-workflow-orca/).
 
 ## Running tests
