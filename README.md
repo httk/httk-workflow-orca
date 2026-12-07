@@ -32,8 +32,7 @@ python -m pip install "httk-workflow-orca @ git+https://github.com/httk/httk-wor
 ```
 
 *httk-workflow-orca* is not on PyPI yet, so it is installed from its GitHub
-repository; the `httk2` metapackage has no extra for it (its only code
-extra is `httk2[vasp]`).
+repository; the `httk2` metapackage has no extra for it.
 
 ## Use
 
