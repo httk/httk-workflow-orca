@@ -12,13 +12,14 @@ from pathlib import Path
 
 import pytest
 
+import httk.codes.orca
 from conftest import DATA
 from httk.codes.orca import EH_TO_EV
 
 
 def _bridge(cwd: Path, *arguments: str) -> "subprocess.CompletedProcess[str]":
     environment = {name: value for name, value in os.environ.items() if not name.startswith("HTTK_WORKFLOW_")}
-    environment["PYTHONPATH"] = str(Path(__file__).parents[1] / "src")
+    environment["PYTHONPATH"] = str(Path(httk.codes.orca.__file__).resolve().parents[3])
     return subprocess.run(
         [sys.executable, "-m", "httk.workflow._shell_bridge", *arguments],
         cwd=cwd,
@@ -74,7 +75,7 @@ def test_the_bash_api_forwards_to_the_bridge(tmp_path: Path) -> None:
         f'httk_orca_energy --output "{DATA / "water_sp.out"}" --unit eh'
     )
     environment = {name: value for name, value in os.environ.items() if not name.startswith("HTTK_WORKFLOW_")}
-    environment["PYTHONPATH"] = str(Path(__file__).parents[1] / "src")
+    environment["PYTHONPATH"] = str(Path(httk.codes.orca.__file__).resolve().parents[3])
     environment["HTTK_WORKFLOW_PYTHON"] = sys.executable
     result = subprocess.run(
         ["bash", "-c", script], cwd=tmp_path, env=environment, text=True, capture_output=True, check=False

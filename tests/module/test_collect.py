@@ -8,11 +8,11 @@ import pytest
 from httk.core import DataRecord
 from httk.workflow.collecting import JobRecord
 
-from conftest import DATA
+from conftest import DATA, REPO_ROOT
 from httk.codes.orca import EH_TO_EV
 from httk.codes.orca.collect import read_total_energy
 
-HOOK = Path(__file__).parent.parent / "workflows" / "orca-singlepoint" / "collect.py"
+HOOK = REPO_ROOT / "workflows" / "orca-singlepoint" / "collect.py"
 JOB_ID = "12345678-1234-4234-8234-123456789abc"
 
 

@@ -8,14 +8,13 @@ ORCA output.
 """
 
 import json
-import shlex
 import sys
 from pathlib import Path
 
 import pytest
 
-from conftest import DATA, run_singlepoint
-from httk.codes.orca import EH_TO_EV, run_orca
+from conftest import DATA
+from httk.codes.orca import run_orca
 
 # Prints the named fixture and exits with a code; run_orca appends the input
 # file name, which it ignores.
@@ -70,25 +69,6 @@ def test_a_rerun_does_not_auto_start_from_the_earlier_wavefunction(tmp_path: Pat
     assert "orca.gbw" in (tmp_path / "found").read_text(encoding="utf-8").split()
     assert (tmp_path / "orca.gbw").read_text(encoding="utf-8") == "orca.gbw"
     assert all((tmp_path / name).read_text(encoding="utf-8") == name for name in ("orca.inp", "orca.xyz"))
-
-
-# A stand-in ORCA for the workflow: checks it was given a written input, then
-# prints the converged water fixture.
-_STAND_IN = f"""import sys
-text = open(sys.argv[1]).read()
-assert text.startswith("! HF def2-SVP\\n") and "* xyz 0 1" in text, text
-sys.stdout.write(open({str(DATA / "water_sp.out")!r}).read())
-"""
-
-
-@pytest.mark.slow
-def test_stand_in_orca_singlepoint_workflow_runs_and_collects(
-    tmp_path: Path, installed_plugin: None, capsys: pytest.CaptureFixture[str]
-) -> None:
-    script = tmp_path / "stand_in_orca.py"
-    script.write_text(_STAND_IN, encoding="utf-8")
-    energy = run_singlepoint(tmp_path, shlex.join([sys.executable, str(script)]), capsys, keywords="HF def2-SVP")
-    assert energy == pytest.approx(-75.960185412345 * EH_TO_EV)
 
 
 @pytest.mark.slow

@@ -10,9 +10,11 @@ does, into the test's isolated data home.
 import shlex
 from pathlib import Path
 
+import httk.store  # noqa: F401
 import pytest
+from orca_integration_support import run_singlepoint
 
-from conftest import orca_command, requires_orca, run_singlepoint
+from conftest import orca_command, requires_orca
 from httk.codes.orca import EH_TO_EV
 
 pytestmark = [requires_orca, pytest.mark.slow]

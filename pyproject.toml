@@ -55,6 +55,8 @@ dev = [
   "mypy",
   "pydoclint>=0.9,<1"
 ]
+# Empty: the tests need no heavy optional integration; kept so the uniform release template's --extra ci works.
+ci = []
 docs = [
   "sphinx",
   "furo",
@@ -83,6 +85,7 @@ namespaces = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests/module"]
 # Match the host CPU count, capped at 16, as in httk-workflow.
 # An extended run overrides the marker selection with `-m ""`.
 addopts = "-n auto --maxprocesses 16 --dist loadgroup -m 'not extended'"
@@ -110,7 +113,9 @@ quote-style = "preserve"
 [tool.pyright]
 pythonVersion = "3.12"
 include = ["src", "tests", "workflows"]
-extraPaths = ["src", "../httk-core/src", "../httk-workflow/src"]
+extraPaths = ["src", "tests/module", "../httk-core/src", "../httk-workflow/src"]
+# make ci type-checks in a venv without the undeclared siblings that tests/integration needs.
+exclude = ["tests/integration", "**/node_modules", "**/__pycache__", "**/.*"]
 venvPath = ".."
 venv = ".venv"
 reportMissingImports = true
@@ -118,7 +123,8 @@ reportMissingImports = true
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "tests", "workflows"]
-mypy_path = ["src", "tests"]
+mypy_path = ["src", "tests", "tests/module"]
+exclude = ["^tests/integration/"]
 namespace_packages = true
 explicit_package_bases = true
 warn_unused_ignores = true

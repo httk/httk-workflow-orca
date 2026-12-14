@@ -71,8 +71,11 @@ The API is documented in [`docs/usage.md`](docs/usage.md) and at
 ## Running tests
 
 `make test` runs the normal profile; `make ci` runs formatting, lint, both type
-checkers and the extended tests. The workflow test with a Python stand-in for
-ORCA always runs. The end-to-end test runs a real ORCA only when
+checkers and the extended tests. The workflow tests with a Python stand-in for
+ORCA always run. The stand-in run that collects into *httk-store* and the
+end-to-end test are in `tests/integration/`; run them with
+`make test-integration` (needs *httk-store*) or `make test-all`/`make ci-all`.
+The end-to-end test runs a real ORCA only when
 `HTTK_TEST_ORCA_COMMAND` names it (an absolute path), and skips otherwise;
 there is no `PATH` lookup, because `orca` on `PATH` is often the GNOME screen
 reader.

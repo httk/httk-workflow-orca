@@ -13,7 +13,8 @@ outputs** redistributed by cclib (a converged single point and a converged
 geometry optimization; see the repository's `tests/data/README.md`). The
 failure paths (unconverged SCF, error termination, input error) have no real
 anchor until someone with an ORCA license runs the end-to-end test
-(`HTTK_TEST_ORCA_COMMAND=/abs/path/to/orca make test`).
+(`HTTK_TEST_ORCA_COMMAND=/abs/path/to/orca make test-all`; it collects into
+*httk-store*).
 ```
 
 ## Install
