@@ -77,7 +77,6 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["httk.codes*", "httk.registry.codes*"]
 namespaces = true
 
 [tool.setuptools.package-data]
@@ -113,11 +112,9 @@ quote-style = "preserve"
 [tool.pyright]
 pythonVersion = "3.12"
 include = ["src", "tests", "workflows"]
-extraPaths = ["src", "tests/module", "../httk-core/src", "../httk-workflow/src"]
+extraPaths = ["src", "tests/module"]
 # make ci type-checks in a venv without the undeclared siblings that tests/integration needs.
 exclude = ["tests/integration", "**/node_modules", "**/__pycache__", "**/.*"]
-venvPath = "../.."
-venv = ".venv"
 reportMissingImports = true
 
 [tool.mypy]
